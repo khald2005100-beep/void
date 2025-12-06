@@ -1,0 +1,59 @@
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+local skyHeight = 999999999999 -- الارتفاع
+local interval = 0.5           -- نصف ثانية
+local autoFlying = false       -- حالة الأوتو
+local savedPos = nil           -- حفظ مكان اللاعب
+
+-- GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+
+local startBtn = Instance.new("TextButton", gui)
+startBtn.Size = UDim2.new(0, 200, 0, 50)
+startBtn.Position = UDim2.new(0.05, 0, 0.1, 0)
+startBtn.Text = "تشغيل أوتو الطيران"
+startBtn.BackgroundColor3 = Color3.fromRGB(40, 150, 40)
+startBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local stopBtn = Instance.new("TextButton", gui)
+stopBtn.Size = UDim2.new(0, 200, 0, 50)
+stopBtn.Position = UDim2.new(0.05, 0, 0.17, 0)
+stopBtn.Text = "إيقاف الأوتو"
+stopBtn.BackgroundColor3 = Color3.fromRGB(150, 40, 40)
+stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- تشغيل الأوتو
+startBtn.MouseButton1Click:Connect(function()
+    if autoFlying then return end
+    autoFlying = true
+
+    savedPos = hrp.Position
+
+    -- حلقة الأوتو
+    task.spawn(function()
+        while autoFlying do
+            
+            -- صعود فوري للأعلى
+            hrp.CFrame = CFrame.new(savedPos.X, skyHeight, savedPos.Z)
+
+            task.wait(interval)
+
+            -- نزول فوري لمكانه
+            hrp.CFrame = CFrame.new(savedPos)
+
+            task.wait(interval)
+        end
+    end)
+end)
+
+-- إيقاف الأوتو
+stopBtn.MouseButton1Click:Connect(function()
+    autoFlying = false
+    
+    -- رجوع للمكان الأصلي
+    if savedPos then
+        hrp.CFrame = CFrame.new(savedPos)
+    end
+end)
