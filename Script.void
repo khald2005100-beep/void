@@ -2,8 +2,8 @@ local player = game.Players.LocalPlayer
 local char = player.Character or player.CharacterAdded:Wait()
 local hrp = char:WaitForChild("HumanoidRootPart")
 
-local skyHeight = 999999999999 -- الارتفاع
-local interval = 0.5           -- نصف ثانية
+local skyHeight = 999999999999999999999999999999999999999999999999999 -- الارتفاع
+local interval = 0.2           -- نصف ثانية
 local autoFlying = false       -- حالة الأوتو
 local savedPos = nil           -- حفظ مكان اللاعب
 
